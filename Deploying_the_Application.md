@@ -40,6 +40,8 @@ The sidecar needs three environment variables:
 | `CRON_SERCET`        | `String` | This is the `CRON_SECRET` of the application.                                                                                                                |
 | `APP_URL`            | `URL`    | This is the URL of the applications **API**, it is in the form of `http(s)://hostname:port/api`. This is **not** the same `APP_URL` as the application uses. |
 | `DATABASE_URL`       | `String` | In the form of `postgresql://username:password@hostname:post/database`.                                                                                      |
+
+
 For a secure deployment, the user used to bootstrap the PostgreSQL installation should not be used to connect the app, but rather a new user be created for connecting the application and sidecar. You could also create a database user specifically for the sidecar.
 
 #### Bootstrapping the Install
