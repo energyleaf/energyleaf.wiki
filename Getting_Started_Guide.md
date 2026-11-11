@@ -11,9 +11,9 @@ The image starts a fully configured application, database, and all parts of the 
 You need to build the sensor and bind it to the coordinator. To flash the sensor firmware and Raspberry Pi, you will need a USB-C cable, a computer on which you can install software, and an SD Card reader.
 >After following the steps, the application is ready to be used. You do not need to create a user or a sensor in the application. The default sensor is already attached to the default admin user and the authentication token is written to the base station software.
 
-1) Building and flashing the sensor
+1) Building and flashing the sensor:
 	You will need to prepare the sensor placed on your electricity meter. Head over to [Building the Sensor](https://github.com/energyleaf/energyleaf/wiki/Building_the_sensor) for instructions to build and flash the sensor.
-2) Preparing the Rasberry Pi
+2) Preparing the Rasberry Pi:
 	We will flash an SD Card with the supplied image. You can download it from the [Github Releases page](https://github.com/energyleaf/energyleaf/releases/download/0.3.1/energyleaf_rpi_image_configured_total.img.gz).
 	Install the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and plug your SD card into your computer.
 	Open the Raspberry Pi Imager, choose 'Raspberry Pi 4':
@@ -23,12 +23,12 @@ You need to build the sensor and bind it to the coordinator. To flash the sensor
 	Select the image file you downloaded from the Github Release page.
 	Let the Imager write and verify the SD Card.
 	After it is finished, install the SD Card into the Raspberry Pi.
-3) Binding the Sensor to the Raspberry Pi
+3) Binding the Sensor to the Raspberry Pi:
 	With the sensor build and the Raspberry Pi prepared, you can boot up the Raspberry Pi with a USB power supply. Also connect it to your Internet router using a LAN cable. 
 	You can now continue with binding the sensor to the base station. Follow the instructions at [Binding_the_Sensor](Binding the Sensor).
-4) Installing the sensor in the household
+4) Installing the sensor in the household:
 	When the configuration of the sensor has finished, the sensor can be placed on your electricity meter. Follow the instructions at [Installing the Sensor](https://github.com/energyleaf/energyleaf/wiki/Installing_the_Sensor) for guidance.
-5) Start using the app
+5) Start using the app:
 	Visit http://energyleaf-base:3000, or grab the IP address of the Rasberry Pi from your router. The app is now fully ready to be used using the preconfigured login of `admin@local.mail` and password:`local.admin`.
 
 
