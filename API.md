@@ -26,15 +26,15 @@ Auth: `Authorization: Bearer <sensor-token>`
 #### Cron Endpoints
 
 #### /api/peaks
-   Auth: `Authorization: Bearer <cron-secret>` see deploying the app (link)
+   Auth: `Authorization: Bearer <cron-secret>`
    **GET**: Enqueue all sensors for peak processing.
 	   For every sensor with an assigned user, computes the last completed half-hour window (in the user's timezone) and pushes `{ sensor, start, end }` into `peaks_queue`.
 
    **POST**: Process one peak.
-	   Runs peak detection for `message.sensor` in `message.start` to `message.end`. The POST body is exactly the element the `GET` put into the queue. it is send unmodified:` { msg_id, read_ct, message: { ... } }`. `msg_id` identifies the queue element and the server action will delete the entry from the queue.
+	   Runs peak detection for `message.sensor` in `message.start` to `message.end`. The POST body is exactly the element the `GET` put into the queue. It is sent unmodified:` { msg_id, read_ct, message: { ... } }`. `msg_id` identifies the queue element, and the server action will delete the entry from the queue.
 
 #### /api/anomalies
-   Auth: `Authorization: Bearer <cron-secret>` see deploying the app (link)
+   Auth: `Authorization: Bearer <cron-secret>`
    **GET**: Enqueue all sensors for anomaly processing.
 	   For every user with anomaly reports enabled, computes the same half-hour window and pushes `{ user, sensor, start, end }` into `anomalies_queue`.
 
@@ -42,23 +42,23 @@ Auth: `Authorization: Bearer <sensor-token>`
 	   Runs anomaly detection for the message, similar to **/api/peaks**.
   
 #### /api/hints
-   Auth: `Authorization: Bearer <cron-secret>` see deploying the app (link)
+   Auth: `Authorization: Bearer <cron-secret>`
    **GET**: Enqueue hints for all users.
 	   For every active user with a sensor and hints enabled. Skips users that already have a hint today or have too little sensor data. Pushes `{ userId, sensorId, timezone }` into `hints_queue`. Returns `{statusMessage, queued, skipped, total }`. This function is only available in experiment mode see deploying the app (link)
 
    **POST**: Process the hints.
-	   Generates a hint for `message.userId`. Returns `{statusMessage, status, generated }`. The POST body is exactly the element the `GET` put into the queue. it is send unmodified:` { msg_id, read_ct, message: { ... } }`. `msg_id` identifies the queue element and the server action will delete the entry from the queue.
+	   Generates a hint for `message.userId`. Returns `{statusMessage, status, generated }`. The POST body is exactly the element the `GET` put into the queue. It is sent unmodified:` { msg_id, read_ct, message: { ... } }`. `msg_id` identifies the queue element, and the server action will delete the entry from the queue.
 
 #### /api/reports
-   Auth: `Authorization: Bearer <cron-secret>` see deploying the app (link)
+   Auth: `Authorization: Bearer <cron-secret>`
    **GET**: Enqueue reports for all users.
 	   For every user whose report weekday config includes today and who has sensor data in the last 2 days. Computes the range from the previous configured report day to yesterday and pushes `{ userId, sensorId, start, end }` into `reports_queue`.
 
    **POST**: Process one report.
-	   Loads daily consumption sums, calculates the report with the user's pricing data and stores it. The POST body is exactly the element the `GET` put into the queue. it is send unmodified:` { msg_id, read_ct, message: { ... } }`. `msg_id` identifies the queue element and the server action will delete the entry from the queue. 
+	   Loads daily consumption sums, calculates the report with the user's pricing data and stores it. The POST body is exactly the element the `GET` put into the queue. It is sent unmodified:` { msg_id, read_ct, message: { ... } }`. `msg_id` identifies the queue element, and the server action will delete the entry from the queue. 
 	   Skips with "No energy data" / "No pricing data" if prerequisites are missing.
 
 #### /api/spot-prices
-   Auth: `Authorization: Bearer <cron-secret>` see deploying the app (link)
+   Auth: `Authorization: Bearer <cron-secret>`
    **GET**: Fetch and store SMARD day-ahead prices.
-	   Fetches current day + next day from SMARD and upserts into the `spot_price` table (on first run, backfills the last 7 days). Returns `{ statusMessage, inserted, range? }`. It should be run after market closure to receive the day-ahead prices, which is after 10:00 UTC.
+	   Fetches current day + next day from SMARD and inserts into the `spot_price` table (on first run, backfills the last 7 days). Returns `{ statusMessage, inserted, range? }`. It should be run after market closure to receive the day-ahead prices, which is after 10:00 UTC.
