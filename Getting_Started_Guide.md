@@ -48,13 +48,13 @@ This guide outlines the steps required to configure the complete stack manually.
 **Requirements:**
 The [Bill of Materials (BOM)](https://github.com/energyleaf/energyleaf/wiki/BOM) still applies, as all parts are still needed to build the base station. In addition, you will need a compatible container host to deploy your applications. 1vCPU and 2GB RAM are sufficient for the application. More resources are suggested if you are hosting the database on the same machine. The application was tested with [Docker](https://docs.docker.com/engine/install/) and rootless [Podman](https://podman.io/docs/installation).
 
-1) Building and flashing the sensor
+1) Building and flashing the sensor:
 	You will need to prepare the sensor placed on your electricity meter. Head over to [Building the Sensor](Building_the_sensor) for instructions to build and flash the sensor.
-2) Deploy the application to the server
+2) Deploy the application to the server:
 	Follow the guide at [Deploying the Application](https://github.com/energyleaf/energyleaf/wiki/Deploying_the_Application) to configure and deploy the application and the sidecar.
-3) Create a sensor in the application
-	
-4) Set up the Raspberry Pi and bind the sensor
+3) Create a sensor in the application:
+	See the page [Adding a new sensor the Instance](https://github.com/energyleaf/energyleaf/wiki/Deploying_the_Application#adding-a-new-sensor-to-the-instance) to configure a sensor in the application and generate an authentication token.
+4) Set up the Raspberry Pi and bind the sensor:
 	You will need to set up the Raspberry Pi as a base station. The wiki page [Preparing the Raspberry Pi](https://github.com/energyleaf/energyleaf/wiki/Preparing_the_Raspberry_Pi) walks you through the steps. If you are planning to roll out the application and sensor to multiple users, you can create a disk image file after the last step of the guide before you restart the Raspberry Pi. This will make it easy, as you will only have to flash the image, boot the Raspberry Pi and exchange the `AUTH_TOKEN`.
 Afterward, continue to [Binding the Sensor](https://github.com/energyleaf/energyleaf/wiki/Binding_the_Sensor) to pair the sensor with the base station.
 5) Continue by creating the required users and attaching the sensors to the users
