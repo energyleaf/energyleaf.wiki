@@ -57,5 +57,5 @@ The [Bill of Materials (BOM)](https://github.com/energyleaf/energyleaf/wiki/BOM)
 4) Set up the Raspberry Pi and bind the sensor:
 	You will need to set up the Raspberry Pi as a base station. The wiki page [Preparing the Raspberry Pi](https://github.com/energyleaf/energyleaf/wiki/Preparing_the_Raspberry_Pi) walks you through the steps. If you are planning to roll out the application and sensor to multiple users, you can create a disk image file after the last step of the guide before you restart the Raspberry Pi. This will make it easy, as you will only have to flash the image, boot the Raspberry Pi and exchange the `AUTH_TOKEN`.
 Afterward, continue to [Binding the Sensor](https://github.com/energyleaf/energyleaf/wiki/Binding_the_Sensor) to pair the sensor with the base station.
-5) Continue by creating the required users and attaching the sensors to the users
+5) Continue by creating the required users and attaching the sensors to the users:
 	[Deploying the Application](https://github.com/energyleaf/energyleaf/wiki/Deploying_the_Application#adding-a-new-user-to-the-instance) shows how to create a user with your required permissions. The page also details how to attach the sensor to the user.
