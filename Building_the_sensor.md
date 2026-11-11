@@ -28,7 +28,8 @@ We found that the best way to build the sensor is placing the ring magnet into t
 | GND           | GND      |
 | RX            | D10      |
 | TX            | D9       |
-You can compare to the online manual [seeedstudio ESP32-C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/#front).
+
+You can compare the pins to the online manual [seeedstudio ESP32-C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/#front).
 
 Prepare the 3d printed housing by screwing the pigtail into the housing and screw the antenna into the pigtail.
 Connect the pigtail to the U.FL connector of the devboard. We recommend [binding the sensor to the coordinator](Binding_the_Sensor) with the housing still removed, so that the buttons on the devboard are easily accessible.
