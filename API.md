@@ -6,6 +6,7 @@ The application has multiple API routes. This page details the currently used ro
 As the measurements are sent from the Raspberry Pi base station to the application via a REST API, you could design different sensor hardware compatible with the application.
 #### /api/v2/energy
 Auth: `Authorization: Bearer <sensor-token>`
+
 **POST**: Send measurements from the base station to the application for storage in the database. The request is built like this:
 
 | Field         | Type                      | Required | Notes                                                                                                                                                                                                            |
@@ -27,6 +28,7 @@ Auth: `Authorization: Bearer <sensor-token>`
 
 #### /api/peaks
    Auth: `Authorization: Bearer <cron-secret>`
+
    **GET**: Enqueue all sensors for peak processing.
 	   For every sensor with an assigned user, computes the last completed half-hour window (in the user's timezone) and pushes `{ sensor, start, end }` into `peaks_queue`.
 
@@ -35,6 +37,7 @@ Auth: `Authorization: Bearer <sensor-token>`
 
 #### /api/anomalies
    Auth: `Authorization: Bearer <cron-secret>`
+
    **GET**: Enqueue all sensors for anomaly processing.
 	   For every user with anomaly reports enabled, computes the same half-hour window and pushes `{ user, sensor, start, end }` into `anomalies_queue`.
 
@@ -43,6 +46,7 @@ Auth: `Authorization: Bearer <sensor-token>`
   
 #### /api/hints
    Auth: `Authorization: Bearer <cron-secret>`
+
    **GET**: Enqueue hints for all users.
 	   For every active user with a sensor and hints enabled. Skips users that already have a hint today or have too little sensor data. Pushes `{ userId, sensorId, timezone }` into `hints_queue`. Returns `{statusMessage, queued, skipped, total }`. This function is only available in experiment mode see deploying the app (link)
 
@@ -51,6 +55,7 @@ Auth: `Authorization: Bearer <sensor-token>`
 
 #### /api/reports
    Auth: `Authorization: Bearer <cron-secret>`
+
    **GET**: Enqueue reports for all users.
 	   For every user whose report weekday config includes today and who has sensor data in the last 2 days. Computes the range from the previous configured report day to yesterday and pushes `{ userId, sensorId, start, end }` into `reports_queue`.
 
@@ -60,5 +65,6 @@ Auth: `Authorization: Bearer <sensor-token>`
 
 #### /api/spot-prices
    Auth: `Authorization: Bearer <cron-secret>`
+
    **GET**: Fetch and store SMARD day-ahead prices.
 	   Fetches current day + next day from SMARD and inserts into the `spot_price` table (on first run, backfills the last 7 days). Returns `{ statusMessage, inserted, range? }`. It should be run after market closure to receive the day-ahead prices, which is after 10:00 UTC.
