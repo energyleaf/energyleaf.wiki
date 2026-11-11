@@ -5,7 +5,7 @@ Soldering Iron and soldering lead
 USB-C cable to flash the Sensor Firmware
 3D Printer
 
-You can find the 3D printing files are in the [`3d_models`](https://github.com/energyleaf/energyleaf/3d_models/) folder.
+You can find the 3D printing files are in the [`3d_models`](https://github.com/energyleaf/energyleaf/tree/main/3d_models) folder.
 
 Below are the Items needed to build the Zigbee coordinator base station and the sensor placed on the electricity meter:
 
