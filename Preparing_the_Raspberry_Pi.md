@@ -81,10 +81,10 @@ You will need the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) t
 	EOF
 	```
 	The password must be the same password MQTT authentication you set in step 4.
-	To make the Zigbee2mqtt recognize the Energyleaf sensor, add a directory `/opt/zigbee2mqtt/data/external_converters` and add the file `raspberrypi/external_converters/digital.js`to the folder.
+	To make the Zigbee2mqtt recognize the Energyleaf sensor, add a directory `/opt/zigbee2mqtt/data/external_converters` and add the file [`raspberrypi/external_converters/digital.js`](https://github.com/energyleaf/energyleaf/blob/main/raspberrypi/external_converters/digital.js) to the folder.
 	```shell
 	mkdir /opt/zigbee2mqtt/data/external_converters
-	curl -L https://raw.githubusercontent.com/energyleaf/energyleaf/main/raspberrypi/external_converters/digital.js -o /opt/zigbee2mqtt/data/external_converters/digital.js
+	curl -L https://raw.githubusercontent.com/energyleaf/energyleaf/refs/heads/main/raspberrypi/external_converters/digital.js -o /opt/zigbee2mqtt/data/external_converters/digital.js
 	```
 
 6) Setup energyleaf-base-hc
@@ -97,7 +97,7 @@ You will need the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) t
 	```
 	Create the service file `/etc/systemd/system/energyleaf-base-hc.service` and enable the service as seen below. You will need to [create a sensor in the application](https://github.com/energyleaf/energyleaf/wiki/Deploying_the_Application#adding-a-new-sensor-to-the-instance) and copy the displayed sensor token to `AUTH_TOKEN`.
 	 The `MQTT_PASSWORD` is the MQTT password you set in step 4. 
-	 Take care to change `BACKEND_URL` to the domain/host of your Energyleaf web application instance. It must begin with `http(s)://` and might need the port if not running at 80/443. For example if installed on your local network with the prebuild container image, it would be `http://<hostname>:3000`.
+	 Take care to change `BACKEND_URL` to the domain/host of your Energyleaf web application instance. It must begin with `http(s)://` and might need the port if not running at 80/443. For example, if installed on your local network with the prebuild container image, it would be `http://<hostname>:3000`.
 ```shell
 	sudo tee /etc/systemd/system/energyleaf-base-hc.service > /dev/null << 'EOF'
 	[Unit]
@@ -143,12 +143,12 @@ You will need the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) t
 	```
 	The service will log every attempt to transmit a reading to the server.
 
-- To read amore detailed log of Zigbee2mqtt if you encounter trouble with failing sensors or issues during binding, you can use:
+- To read a more detailed log of Zigbee2mqtt if you encounter trouble with failing sensors or issues during binding, you can use:
 	```bash
 	sudo journalctl -lfu zigbee2mqtt.service
 	```
-	Make sure to use the service name set in step 5, if you manually configured the service.
-	For the supplied Raspberry Pi image, where Zigbee2mqtt is running as Docker container, use the following:
+	Make sure to use the service name set in step 5 if you manually configured the service.
+	For the supplied Raspberry Pi image, where Zigbee2mqtt is running as a Docker container, use the following:
 	```bash
 	sudo docker logs -f energyleaf-base-z2m
 	```
