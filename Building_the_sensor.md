@@ -1,8 +1,8 @@
 # Hardware
 
 This wiki page covers physically building the sensor and flashing the firmware.
-The sensor uses an IR reader to read the following OBIS codes from an SML compatible reader:
 Most modern German digital electricity meters (mMe) with an SML-capable IR interface should work.
+The sensor uses an IR reader to read the following OBIS codes from an SML-compatible reader:
 
 | Value      | Primary | Description        |
 | ---------- | ------- | ------------------ |
