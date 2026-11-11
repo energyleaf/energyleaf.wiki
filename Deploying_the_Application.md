@@ -8,6 +8,10 @@ The main web application needs a sidecar application to run scheduled actions li
 You can find a Docker Compose file at `/app` as a guide on how the containers are meant to work together. It takes secrets from a `.env` file. You will need to create one on the same level as the Docker Compose file. You can find a `.env.sample` with all environment variables and samples in the `app/energyleaf` folder. Check [Configuration](Deploying_the_Application#Configuration) for the different environment variables.
 
 The two container images are attached to the Github Repository. You need to pull the [application image](https://github.com/energyleaf/energyleaf/pkgs/container/energyleaf-standalone) and the [sidecar image](https://github.com/energyleaf/energyleaf/pkgs/container/energyleaf-cron).
+```shell
+docker pull ghcr.io/energyleaf/energyleaf-standalone:0.3.1
+docker pull ghcr.io/energyleaf/energyleaf-cron:0.2
+```
 
 If you deploy the application into production, you should deploy it in conjunction with a reverse proxy that provides HTTPS encryption, like NGINX or Traefik.
 #### Configuration
